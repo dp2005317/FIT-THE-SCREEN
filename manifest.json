@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Fit The Screen",
+  "version": "1.0",
+  "description": "Automatically fits any video to the screen aspect ratio. Supports all video platforms.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "fit the screen.png",
+    "48": "fit the screen.png",
+    "128": "fit the screen.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fit The Screen",
+    "default_icon": {
+      "16": "fit the screen.png",
+      "48": "fit the screen.png",
+      "128": "fit the screen.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_end"
+    }
+  ]
+}
