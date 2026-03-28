@@ -8,6 +8,7 @@
     /* Reset html height to fix Chrome extension popup overflow bugs */
     html {
       height: max-content;
+      background: #020813;
     }
     
     body {
@@ -15,26 +16,33 @@
       min-height: 200px;
       margin: 0;
       padding: 24px;
-      /* Liquid glass Apple-inspired monochrome theme */
-      background-color: #f5f5f7; /* Very light subtle gray */
-      color: #000; /* Deep black text */
+      background-color: #020813;
+      color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       position: relative;
       overflow: hidden;
     }
     
-    /* Background liquid glass mesh effect - fixed size prevents scroll overflow */
+    /* Background liquid glass mesh effect - Dark moody + brightly colored blurred */
     body::before {
       content: '';
       position: absolute;
-      top: -50px;
-      left: -50px;
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95) 0%, transparent 60%),
-                  radial-gradient(circle at 80% 80%, rgba(220, 220, 220, 0.4) 0%, transparent 50%);
+      top: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle at 30% 30%, rgba(60, 100, 255, 0.4) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(200, 40, 255, 0.3) 0%, transparent 50%);
+      filter: blur(80px);
       pointer-events: none;
       z-index: 0;
+      mix-blend-mode: screen;
+      animation: pulseBg 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+      100% { transform: scale(1.1) translate(10px, 10px); opacity: 1; }
     }
 
     .container {
@@ -50,47 +58,109 @@
       font-size: 22px;
       font-weight: 800;
       margin: 0 0 4px 0;
-      color: #000;
+      color: #fff;
       letter-spacing: -0.6px;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.3);
     }
     .subtitle {
       font-size: 13px;
-      color: #555;
+      color: rgba(255,255,255,0.7);
       margin: 0;
       font-weight: 500;
     }
-    
-    /* True Apple Liquid Glassmorphism inside the popup */
+
+    /* ======= AI PROMPT LIQUID GLASS CLASSES ======= */
+    /* BASE GLASS PHYSICS */
+    .glass-base {
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* SHAPES & INTERACTIONS */
+    .glass-pill {
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .glass-pill:active {
+      transform: scale(0.95);
+    }
+
+    /* VIBRANT BLUE PRIMARY BUTTONS/ELEMENTS */
+    .glass-blue {
+      background: radial-gradient(130% 130% at 30% 20%, rgba(60, 180, 255, 0.6) 0%, rgba(20, 120, 255, 0.2) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 
+        inset 0 4px 12px rgba(255, 255, 255, 0.4),      
+        inset 0 -4px 12px rgba(0, 0, 0, 0.2),           
+        inset -4px 0 12px rgba(0, 100, 255, 0.2),       
+        0 12px 24px rgba(0, 50, 150, 0.3);              
+    }
+    .glass-blue:hover {
+      background: radial-gradient(130% 130% at 30% 20%, rgba(60, 180, 255, 0.8) 0%, rgba(20, 120, 255, 0.4) 100%);
+      box-shadow: 
+        inset 0 4px 16px rgba(255, 255, 255, 0.6),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.2),
+        0 16px 32px rgba(0, 50, 150, 0.4);
+    }
+
+    /* CLEAR TRANSLUCENT ELEMENTS */
+    .glass-clear {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 
+        inset 0 4px 12px rgba(255, 255, 255, 0.3),      
+        inset 0 -4px 12px rgba(0, 0, 0, 0.2),           
+        inset 2px 0 8px rgba(255, 150, 150, 0.1),       
+        inset -2px 0 8px rgba(100, 150, 255, 0.1),      
+        0 12px 24px rgba(0, 0, 0, 0.2);                 
+    }
+
+    /* LARGE PANELS / CARDS */
+    .glass-panel {
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 
+        inset 0 4px 16px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.3),
+        0 24px 48px rgba(0, 0, 0, 0.4);
+    }
+    .glass-panel:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 
+        inset 0 4px 20px rgba(255, 255, 255, 0.3),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.3),
+        0 32px 64px rgba(0, 0, 0, 0.5);
+    }
+    /* ============================================== */
+
     .control-group {
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(40px) saturate(150%);
-      -webkit-backdrop-filter: blur(40px) saturate(150%);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+      padding: 20px 24px;
+      margin-bottom: 20px;
     }
     
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     .toggle-label {
       font-size: 15px;
       font-weight: 600;
-      color: #111;
+      color: rgba(255,255,255,0.95);
       letter-spacing: -0.2px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
     }
     
-    /* Apple-style Switch */
+    /* Liquid Glass Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 50px;
-      height: 28px;
+      width: 52px;
+      height: 30px;
     }
     .switch input {
       opacity: 0;
@@ -104,34 +174,28 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: rgba(0, 0, 0, 0.12);
-      transition: .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      border-radius: 30px;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
     }
     .slider:before {
       position: absolute;
       content: "";
       height: 24px;
       width: 24px;
-      left: 2px;
+      left: 3px;
       bottom: 2px;
       background-color: #fff;
-      transition: .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: .4s cubic-bezier(0.25, 0.8, 0.25, 1);
       border-radius: 50%;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      z-index: 2;
     }
-    input:checked + .slider {
-      background-color: #000;
-    }
-    input:checked + .slider:before {
+    input:checked + .slider::before {
       transform: translateX(22px);
     }
     
     .mode-label {
       font-size: 13px; 
-      color: #444; 
-      margin-bottom: 8px; 
+      color: rgba(255, 255, 255, 0.8); 
+      margin-bottom: 12px; 
       display: block;
       font-weight: 600;
       letter-spacing: -0.1px;
@@ -139,48 +203,39 @@
 
     .mode-select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      color: #000;
+      padding: 14px 16px;
+      color: #fff;
       font-size: 14px;
       font-weight: 600;
       outline: none;
-      cursor: pointer;
       appearance: none;
-      transition: all 0.2s ease;
-      /* Custom dropdown arrow for light theme */
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      /* Custom dropdown arrow for dark theme */
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
       background-repeat: no-repeat;
       background-position: right 14px center;
       background-size: 16px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
     }
-    .mode-select:focus,
-    .mode-select:hover {
-      background-color: #fff;
-      border-color: rgba(0, 0, 0, 0.15);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    .mode-select option {
+      color: #000;
     }
     
     .shortcuts {
       font-size: 12px;
-      color: #777;
+      color: rgba(255, 255, 255, 0.6);
       text-align: center;
       margin-top: 18px;
       line-height: 2;
       font-weight: 500;
     }
     .shortcuts kbd {
-      background: #fafafa;
+      background: rgba(255, 255, 255, 0.1);
       padding: 4px 8px;
       border-radius: 6px;
       font-family: inherit;
       font-weight: 700;
-      color: #000;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
   </style>
 </head>
@@ -192,17 +247,20 @@
       <p class="subtitle">Universal Video Fitter</p>
     </div>
 
-    <div class="control-group">
+    <!-- Combine glass-base and glass-panel -->
+    <div class="control-group glass-base glass-panel">
       <div class="toggle-row">
         <span class="toggle-label">Enable Fit</span>
         <label class="switch">
           <input type="checkbox" id="toggleEnabled" checked>
-          <span class="slider"></span>
+          <!-- slider element is a clear glass pill when off, blue glass pill when on -->
+          <span class="slider glass-base glass-clear glass-pill" id="sliderGlass"></span>
         </label>
       </div>
 
       <label class="mode-label">Aspect Mode</label>
-      <select id="modeSelect" class="mode-select">
+      <!-- Combine glass-base, glass-clear, glass-pill -->
+      <select id="modeSelect" class="mode-select glass-base glass-clear" style="border-radius: 12px;">
         <option value="Smart Fill">Smart Fill (Cover screen)</option>
         <option value="21:9 Zoom">21:9 Zoom (Remove Letterbox)</option>
         <option value="Fit Width">Fit Width (Crop height)</option>
@@ -218,5 +276,20 @@
   </div>
 
   <script src="popup.js"></script>
+  <script>
+    const chk = document.getElementById('toggleEnabled');
+    const sld = document.getElementById('sliderGlass');
+    function updateGlass() {
+      if (chk.checked) {
+        sld.classList.remove('glass-clear');
+        sld.classList.add('glass-blue');
+      } else {
+        sld.classList.remove('glass-blue');
+        sld.classList.add('glass-clear');
+      }
+    }
+    updateGlass();
+    chk.addEventListener('change', updateGlass);
+  </script>
 </body>
 </html>
